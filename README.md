@@ -1,16 +1,76 @@
-# React + Vite
+# Code Kingdom
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A fantasy castle-building game that teaches JavaScript. Built with React 19, Vite, Tailwind CSS 4, Phaser, and Zustand, and shipped to Android with Capacitor.
 
-Currently, two official plugins are available:
+## Web development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Build and preview the production bundle:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+npm run preview
+```
 
-## Expanding the Oxlint configuration
+## Android
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The native Android project lives in `android/`. The web build is copied into it by Capacitor, so always sync after changing web code.
+
+Prerequisites:
+
+- Android Studio 2025.2.1 or newer (includes JDK 21 and the Android SDK)
+- Android SDK API 36
+
+Open the project in Android Studio:
+
+```bash
+npm run android:open
+```
+
+Build and sync without opening Android Studio:
+
+```bash
+npm run android:sync
+```
+
+Build a debug APK:
+
+```bash
+npm run android:debug
+```
+
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+Run on a connected device or emulator:
+
+```bash
+npm run android:run
+```
+
+### Release build
+
+Create a signing keystore, configure it in `android/app/build.gradle`, then build a Play Store bundle:
+
+```bash
+npm run android:sync
+cd android
+./gradlew bundleRelease
+```
+
+The bundle is written to `android/app/build/outputs/bundle/release/app-release.aab`.
+
+### App identity
+
+- App name: Code Kingdom
+- Application ID: `com.codekingdom.app`
+- Icons and splash screens are generated from `resources/icon.png` and `resources/splash.png`:
+
+```bash
+npx capacitor-assets generate --android
+```
+
+The app bundles its fonts and game assets locally, so it runs fully offline.

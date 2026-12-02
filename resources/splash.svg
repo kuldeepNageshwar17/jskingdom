@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#2a2014" />
+      <stop offset="55%" stop-color="#15100a" />
+      <stop offset="100%" stop-color="#090604" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf3d7" />
+      <stop offset="45%" stop-color="#efd48a" />
+      <stop offset="100%" stop-color="#cfa03c" />
+    </linearGradient>
+  </defs>
+  <rect width="2732" height="2732" fill="url(#bg)" />
+  <g transform="translate(1366 1250)">
+    <g transform="translate(-512 -512)">
+      <g fill="url(#gold)" stroke="#8a651f" stroke-width="14" stroke-linejoin="round">
+        <path d="M212 690 L268 360 L420 524 L512 292 L604 524 L756 360 L812 690 Z" />
+        <rect x="212" y="700" width="600" height="120" rx="28" />
+      </g>
+      <g fill="#fbf3d7">
+        <circle cx="268" cy="344" r="34" />
+        <circle cx="512" cy="272" r="40" />
+        <circle cx="756" cy="344" r="34" />
+        <circle cx="512" cy="566" r="30" />
+      </g>
+    </g>
+  </g>
+  <text x="1366" y="2010" text-anchor="middle" font-family="Georgia, serif" font-size="150" font-weight="700" letter-spacing="18" fill="#efd48a">CODE KINGDOM</text>
+</svg>

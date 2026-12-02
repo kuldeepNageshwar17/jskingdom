@@ -1,5 +1,8 @@
 import { useEffect } from 'react'
-import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Capacitor } from '@capacitor/core'
+import { App as CapacitorApp } from '@capacitor/app'
+import { StatusBar, Style } from '@capacitor/status-bar'
 import ToastHost from './components/ToastHost'
 import Intro from './pages/Intro'
 import Welcome from './pages/Welcome'
@@ -18,7 +21,44 @@ function MissionRoute() {
 
 function AppContent() {
   const location = useLocation()
+  const navigate = useNavigate()
   const isIntro = location.pathname === '/intro'
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+
+    const parentRoutes = {
+      '/levels': '/kingdom',
+      '/kingdom': '/welcome',
+      '/achievements': '/kingdom',
+      '/profile': '/kingdom',
+    }
+
+    const getParentRoute = (path) => {
+      if (path.startsWith('/mission/')) return '/levels'
+      if (path.startsWith('/summary/')) return '/kingdom'
+      return parentRoutes[path]
+    }
+
+    let backListener
+    CapacitorApp.addListener('backButton', () => {
+      const path = window.location.hash.replace(/^#/, '') || '/welcome'
+      const parent = getParentRoute(path)
+      if (parent) {
+        navigate(parent, { replace: true })
+      } else if (path === '/welcome' || path === '/intro' || path === '/') {
+        CapacitorApp.exitApp()
+      } else {
+        navigate(-1)
+      }
+    }).then((listener) => {
+      backListener = listener
+    })
+
+    return () => {
+      backListener?.remove()
+    }
+  }, [navigate])
 
   return (
     <div className="app-bg relative min-h-screen">
@@ -47,6 +87,16 @@ export default function App() {
   useEffect(() => {
     checkDailyStreak()
   }, [checkDailyStreak])
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+
+    StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {})
+    StatusBar.setStyle({ style: Style.Dark }).catch(() => {})
+    if (Capacitor.getPlatform() === 'android') {
+      StatusBar.setBackgroundColor({ color: '#15100a' }).catch(() => {})
+    }
+  }, [])
 
   return (
     <HashRouter>
