@@ -1,7 +1,7 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='utf-8' ?>
 <resources>
-    <string name="app_name">Code Kingdom</string>
-    <string name="title_activity_main">Code Kingdom</string>
-    <string name="package_name">com.codekingdom.app</string>
-    <string name="custom_url_scheme">com.codekingdom.app</string>
+    <string name="app_name">jskingdom</string>
+    <string name="title_activity_main">jskingdom</string>
+    <string name="package_name">com.kuldeepnageshwar.jskingdom</string>
+    <string name="custom_url_scheme">com.kuldeepnageshwar.jskingdom</string>
 </resources>

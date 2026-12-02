@@ -8,10 +8,10 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "android:sync": "npm run build && cap sync android",
-    "android:open": "cap open android",
-    "android:run": "cap run android",
-    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:sync": "npm run build && JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" PATH=\"$JAVA_HOME/bin:$PATH\" cap sync android",
+    "android:open": "JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" PATH=\"$JAVA_HOME/bin:$PATH\" cap open android",
+    "android:run": "JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" PATH=\"$JAVA_HOME/bin:$PATH\" cap run android",
+    "android:debug": "npm run android:sync && cd android && JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" PATH=\"$JAVA_HOME/bin:$PATH\" ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.0",

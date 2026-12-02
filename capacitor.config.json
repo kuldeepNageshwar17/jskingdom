@@ -1,6 +1,6 @@
 {
-  "appId": "com.codekingdom.app",
-  "appName": "Code Kingdom",
+  "appId": "com.kuldeepnageshwar.jskingdom",
+  "appName": "jskingdom",
   "webDir": "dist",
   "backgroundColor": "#0d0906",
   "android": {

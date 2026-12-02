@@ -1,40 +1,66 @@
-# Code Kingdom
+# JS Kingdom
 
-A fantasy castle-building game that teaches JavaScript. Built with React 19, Vite, Tailwind CSS 4, Phaser, and Zustand, and shipped to Android with Capacitor.
+A fantasy coding game built with React, Vite, Phaser, and Capacitor for Android packaging. The app is branded as `jskingdom` and uses the package ID `com.kuldeepnageshwar.jskingdom`.
 
-## Web development
+## Local web development
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Run the app locally in dev mode:
+
+```bash
 npm run dev
 ```
 
-Build and preview the production bundle:
+Create a production build:
 
 ```bash
 npm run build
+```
+
+Preview the production build locally:
+
+```bash
 npm run preview
 ```
 
-## Android
+## Android / Capacitor workflow
 
-The native Android project lives in `android/`. The web build is copied into it by Capacitor, so always sync after changing web code.
+The Android native project is in `android/`. Capacitor copies the web build into Android, so whenever web UI or app logic changes, sync the project again.
 
-Prerequisites:
+### Prerequisites
 
-- Android Studio 2025.2.1 or newer (includes JDK 21 and the Android SDK)
-- Android SDK API 36
+- Android Studio installed
+- Android SDK + emulator/device available
+- Java 21 from Android Studio JDK
 
-Open the project in Android Studio:
+Set the Android Studio JDK for the shell:
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+Open the Android project in Android Studio:
 
 ```bash
 npm run android:open
 ```
 
-Build and sync without opening Android Studio:
+Sync the web app into the native Android project:
 
 ```bash
 npm run android:sync
+```
+
+Or run the command directly:
+
+```bash
+npx cap sync android
 ```
 
 Build a debug APK:
@@ -43,34 +69,132 @@ Build a debug APK:
 npm run android:debug
 ```
 
-The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+Or direct Gradle build:
 
-Run on a connected device or emulator:
+```bash
+cd android
+./gradlew assembleDebug
+```
+
+Install/run on an emulator or connected Android device:
 
 ```bash
 npm run android:run
 ```
 
-### Release build
+Or run the emulator directly with Gradle:
 
-Create a signing keystore, configure it in `android/app/build.gradle`, then build a Play Store bundle:
+```bash
+cd android
+./gradlew installDebug
+```
+
+The debug APK is generated here:
+
+```bash
+android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+### Check/install app on emulator
+
+List attached devices:
+
+```bash
+adb devices -l
+```
+
+List installed packages or confirm the app ID:
+
+```bash
+adb shell pm list packages | grep -i jskingdom
+```
+
+Uninstall an older build before reinstalling with a new package name:
+
+```bash
+adb uninstall com.kuldeepnageshwar.jskingdom
+```
+
+## Release build for Play Store
+
+Build a release AAB bundle:
 
 ```bash
 npm run android:sync
 cd android
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
 ./gradlew bundleRelease
 ```
 
-The bundle is written to `android/app/build/outputs/bundle/release/app-release.aab`.
-
-### App identity
-
-- App name: Code Kingdom
-- Application ID: `com.codekingdom.app`
-- Icons and splash screens are generated from `resources/icon.png` and `resources/splash.png`:
+The release bundle is created here:
 
 ```bash
-npx capacitor-assets generate --android
+android/app/build/outputs/bundle/release/app-release.aab
 ```
 
-The app bundles its fonts and game assets locally, so it runs fully offline.
+## Signing and keystore setup
+
+To sign the release APK/AAB for upload to Google Play, create a keystore:
+
+```bash
+keytool -genkeypair -v \
+  -keystore my-release-key.jks \
+  -alias my-release-key \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000
+```
+
+Then configure the signing values in `android/app/build.gradle`:
+
+```gradle
+signingConfigs {
+    release {
+        storeFile file('/absolute/path/to/my-release-key.jks')
+        storePassword 'your-store-password'
+        keyAlias 'my-release-key'
+        keyPassword 'your-key-password'
+    }
+}
+```
+
+Important notes:
+
+- `storePassword` is the keystore password.
+- `keyPassword` is the alias password for the key inside the keystore.
+- They can be the same or different, but they must match what was used when creating the key.
+- The `storeFile` path must be an absolute path.
+
+## App identity and package name
+
+Current app name:
+
+```text
+jskingdom
+```
+
+Current Android package ID:
+
+```text
+com.kuldeepnageshwar.jskingdom
+```
+
+If you rename the package later, sync the project again:
+
+```bash
+npx cap sync android
+```
+
+## Assets and branding
+
+The launcher name and display title are defined in the Android resources. The app branding is also reflected in the Capacitor config:
+
+```json
+{
+  "appId": "com.kuldeepnageshwar.jskingdom",
+  "appName": "jskingdom"
+}
+```
+
+The app includes local fonts and game assets, so it works without requiring a remote server at runtime.

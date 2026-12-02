@@ -1,4 +1,4 @@
-package com.codekingdom.app;
+package com.kuldeepnageshwar.jskingdom;
 
 import com.getcapacitor.BridgeActivity;
 

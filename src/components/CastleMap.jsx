@@ -1,27 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import Phaser from 'phaser'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Hammer, Lock, Sparkles, Star, X } from 'lucide-react'
-import CastleScene from '../game/CastleScene'
+import { useEffect, useMemo, useRef, useState } from "react";
+import Phaser from "phaser";
+import { AnimatePresence, motion } from "framer-motion";
+import { Hammer, Lock, Sparkles, Star, X } from "lucide-react";
+import CastleScene from "../game/CastleScene";
 import {
   BUILDING_BY_ID,
   MAX_BUILDING_LEVEL,
   getUpgradeCost,
-} from '../game/GameConfig'
-import { useGameStore } from '../store/gameStore'
-import { playSound } from '../utils/sound'
+} from "../game/GameConfig";
+import { useGameStore } from "../store/gameStore";
+import { playSound } from "../utils/sound";
 
 export default function CastleMap() {
-  const containerRef = useRef(null)
-  const gameRef = useRef(null)
-  const [inspectSlot, setInspectSlot] = useState(null)
+  const containerRef = useRef(null);
+  const gameRef = useRef(null);
+  const [inspectSlot, setInspectSlot] = useState(null);
 
-  const placedBuildings = useGameStore((state) => state.placedBuildings)
-  const buildingLevels = useGameStore((state) => state.buildingLevels)
-  const unlockedBuildings = useGameStore((state) => state.unlockedBuildings)
-  const selectedBuilding = useGameStore((state) => state.selectedBuilding)
-  const gold = useGameStore((state) => state.player.gold)
-  const playerName = useGameStore((state) => state.player.name)
+  const placedBuildings = useGameStore((state) => state.placedBuildings);
+  const buildingLevels = useGameStore((state) => state.buildingLevels);
+  const unlockedBuildings = useGameStore((state) => state.unlockedBuildings);
+  const selectedBuilding = useGameStore((state) => state.selectedBuilding);
+  const gold = useGameStore((state) => state.player.gold);
+  const playerName = useGameStore((state) => state.player.name);
 
   const kingdomData = useMemo(
     () => ({
@@ -31,107 +31,117 @@ export default function CastleMap() {
       selectedBuilding,
     }),
     [placedBuildings, buildingLevels, unlockedBuildings, selectedBuilding],
-  )
+  );
 
   useEffect(() => {
-    if (!containerRef.current || gameRef.current) return
+    if (!containerRef.current || gameRef.current) return;
+
+    const isMobile =
+      window.matchMedia?.("(pointer: coarse)").matches ||
+      window.innerWidth < 900;
 
     const game = new Phaser.Game({
-      type: Phaser.AUTO,
+      type: Phaser.CANVAS,
       parent: containerRef.current,
       transparent: true,
       banner: false,
+      fps: {
+        target: isMobile ? 30 : 60,
+        force: false,
+      },
+      powerPreference: "low-power",
       scale: {
         mode: Phaser.Scale.RESIZE,
         width: containerRef.current.clientWidth || 800,
         height: containerRef.current.clientHeight || 520,
       },
       render: {
-        antialias: true,
-        roundPixels: false,
+        antialias: false,
+        roundPixels: true,
         transparent: true,
       },
       audio: { noAudio: true },
       scene: [CastleScene],
-    })
+    });
 
-    gameRef.current = game
+    gameRef.current = game;
 
     return () => {
-      gameRef.current = null
-      game.destroy(true)
-    }
-  }, [])
+      gameRef.current = null;
+      game.destroy(true);
+    };
+  }, []);
 
   useEffect(() => {
-    const game = gameRef.current
-    if (!game) return
-    if (game.registry) game.registry.set('kingdom', kingdomData)
-    game.events.emit('kingdom-update', kingdomData)
-  }, [kingdomData])
+    const game = gameRef.current;
+    if (!game) return;
+    if (game.registry) game.registry.set("kingdom", kingdomData);
+    game.events.emit("kingdom-update", kingdomData);
+  }, [kingdomData]);
 
   useEffect(() => {
-    const game = gameRef.current
-    if (!game) return
+    const game = gameRef.current;
+    if (!game) return;
 
     const handleSlotClick = (slotId) => {
-      const state = useGameStore.getState()
-      const occupied = state.placedBuildings[slotId]
+      const state = useGameStore.getState();
+      const occupied = state.placedBuildings[slotId];
 
       if (occupied) {
-        setInspectSlot(slotId)
-        playSound('click', state.player.muted)
-        return
+        setInspectSlot(slotId);
+        playSound("click", state.player.muted);
+        return;
       }
 
       if (!state.selectedBuilding) {
         state.pushToast({
-          type: 'info',
-          message: 'Choose a building from your inventory, then tap a glowing slot.',
-        })
-        return
+          type: "info",
+          message:
+            "Choose a building from your inventory, then tap a glowing slot.",
+        });
+        return;
       }
 
-      const result = state.placeBuilding(slotId)
+      const result = state.placeBuilding(slotId);
       if (result.ok) {
-        setInspectSlot(slotId)
-        playSound('unlock', state.player.muted)
+        setInspectSlot(slotId);
+        playSound("unlock", state.player.muted);
       } else {
-        state.pushToast({ type: 'error', message: result.reason })
-        playSound('wrong', state.player.muted)
+        state.pushToast({ type: "error", message: result.reason });
+        playSound("wrong", state.player.muted);
       }
-    }
+    };
 
-    game.events.on('slot-click', handleSlotClick)
+    game.events.on("slot-click", handleSlotClick);
     return () => {
-      game.events.off('slot-click', handleSlotClick)
-    }
-  }, [])
+      game.events.off("slot-click", handleSlotClick);
+    };
+  }, []);
 
-  const inspectedBuildingId = inspectSlot ? placedBuildings[inspectSlot] : null
+  const inspectedBuildingId = inspectSlot ? placedBuildings[inspectSlot] : null;
   const inspectedBuilding = inspectedBuildingId
     ? BUILDING_BY_ID[inspectedBuildingId]
-    : null
+    : null;
   const inspectedLevel = inspectedBuildingId
     ? buildingLevels[inspectedBuildingId] || 1
-    : 1
-  const upgradeCost = getUpgradeCost(inspectedLevel)
+    : 1;
+  const upgradeCost = getUpgradeCost(inspectedLevel);
   const canUpgrade =
-    inspectedLevel < MAX_BUILDING_LEVEL && gold >= (upgradeCost || Infinity)
+    inspectedLevel < MAX_BUILDING_LEVEL && gold >= (upgradeCost || Infinity);
 
-  const selected = selectedBuilding ? BUILDING_BY_ID[selectedBuilding] : null
+  const selected = selectedBuilding ? BUILDING_BY_ID[selectedBuilding] : null;
 
   const handleUpgrade = () => {
-    if (!inspectedBuildingId) return
-    const state = useGameStore.getState()
-    const result = state.upgradeBuilding(inspectedBuildingId)
+    if (!inspectedBuildingId) return;
+    const state = useGameStore.getState();
+    const result = state.upgradeBuilding(inspectedBuildingId);
     if (result.ok) {
-      playSound('coin', state.player.muted)
+      playSound("coin", state.player.muted);
     } else {
-      state.pushToast({ type: 'error', message: result.reason })
-      playSound('wrong', state.player.muted)
+      state.pushToast({ type: "error", message: result.reason });
+      playSound("wrong", state.player.muted);
     }
-  }
+  };
 
   return (
     <div className="relative h-full w-full overflow-hidden rounded-2xl border border-gold-500/20 bg-ink-950">
@@ -149,7 +159,8 @@ export default function CastleMap() {
       {Object.keys(placedBuildings).length === 0 && (
         <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center px-4">
           <div className="rounded-xl border border-gold-500/20 bg-ink-950/75 px-4 py-2 text-center text-xs text-parchment/70 backdrop-blur">
-            Complete missions to unlock buildings, then place them on the glowing slots.
+            Complete missions to unlock buildings, then place them on the
+            glowing slots.
           </div>
         </div>
       )}
@@ -200,16 +211,18 @@ export default function CastleMap() {
                   {inspectedBuilding.name}
                 </p>
                 <div className="mt-0.5 flex items-center gap-1 text-gold-300">
-                  {Array.from({ length: MAX_BUILDING_LEVEL }).map((_, index) => (
-                    <Star
-                      key={index}
-                      className={`h-3 w-3 ${
-                        index < inspectedLevel
-                          ? 'fill-gold-300 text-gold-300'
-                          : 'text-gold-600/50'
-                      }`}
-                    />
-                  ))}
+                  {Array.from({ length: MAX_BUILDING_LEVEL }).map(
+                    (_, index) => (
+                      <Star
+                        key={index}
+                        className={`h-3 w-3 ${
+                          index < inspectedLevel
+                            ? "fill-gold-300 text-gold-300"
+                            : "text-gold-600/50"
+                        }`}
+                      />
+                    ),
+                  )}
                   <span className="ml-1 text-[10px] uppercase tracking-widest text-parchment/50">
                     Level {inspectedLevel}
                   </span>
@@ -254,5 +267,5 @@ export default function CastleMap() {
         Click buildings to inspect
       </div>
     </div>
-  )
+  );
 }
