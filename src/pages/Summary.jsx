@@ -155,7 +155,7 @@ export default function Summary() {
           </h1>
           <p className="relative mx-auto mt-2 max-w-md text-xs leading-relaxed text-parchment/60">
             {isFinal
-              ? 'The Royal Castle rises above Code Kingdom. You have mastered variables, types, operators, conditions, loops, functions, arrays, objects and debugging.'
+              ? 'The Royal Castle rises above JS Kingdom. You have mastered variables, types, operators, conditions, loops, functions, arrays, objects and debugging.'
               : level.tagline}
           </p>
 

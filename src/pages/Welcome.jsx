@@ -73,14 +73,14 @@ export default function Welcome() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_500px_at_80%_0%,rgba(227,189,95,0.12),transparent_60%),radial-gradient(700px_500px_at_0%_100%,rgba(90,143,74,0.15),transparent_60%)]" />
 
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-5 sm:px-6">
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+        <header className="relative z-20 flex items-center justify-between border-b border-gold-500/20 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-400/40 bg-gradient-to-b from-gold-400/25 to-ink-800">
               <Crown className="h-5 w-5 text-gold-300" />
             </div>
             <div>
               <p className="font-display text-xs font-bold tracking-[0.22em] gold-text">
-                CODE KINGDOM
+                JS KINGDOM
               </p>
               <p className="text-[9px] uppercase tracking-[0.24em] text-parchment/40">
                 JavaScript Adventure
@@ -113,7 +113,7 @@ export default function Welcome() {
             </span>
 
             <h1 className="mt-4 font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-              <span className="gold-text">CODE</span>
+              <span className="gold-text">JS</span>
               <br />
               <span className="shimmer-text">KINGDOM</span>
             </h1>

@@ -40,7 +40,7 @@ export default function GameHeader() {
         </div>
         <div className="hidden sm:block">
           <p className="font-display text-sm font-bold tracking-[0.2em] gold-text">
-            CODE KINGDOM
+            JS KINGDOM
           </p>
           <p className="text-[9px] uppercase tracking-[0.24em] text-parchment/45">
             Learn · Build · Rule

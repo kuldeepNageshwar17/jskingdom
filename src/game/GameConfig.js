@@ -119,7 +119,7 @@ export const BUILDINGS = [
     name: 'Royal Castle',
     emoji: '🏰',
     levelId: 10,
-    description: 'The crown jewel of Code Kingdom.',
+    description: 'The crown jewel of JS Kingdom.',
     flavor: 'You are the King of JavaScript. Long may you code.',
   },
 ]

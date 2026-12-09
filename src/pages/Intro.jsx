@@ -197,7 +197,7 @@ export default function Intro() {
           The realm awakens
         </p>
         <h1 className="mt-2 font-display text-3xl font-black tracking-[0.08em] sm:text-4xl lg:text-5xl">
-          <span className="gold-text">CODE KINGDOM</span>
+          <span className="gold-text">JS KINGDOM</span>
         </h1>
         <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-parchment/60 sm:text-sm">
           A vision of the kingdom you will build, {playerName || "Squire"}.
